@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | rozroz Shop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">rozroz<span>.</span></a>
+    <div class="icons">
+        <a href="index.html" class="fas fa-arrow-left"> back</a>
+    </div>
+</header>
+
+<section class="contact" style="padding-top: 15rem;">
+    <h1 class="heading"> user <span>login</span> </h1>
+    <div class="row">
+        <form id="login-form">
+            <input type="email" id="email" placeholder="your email" class="box-input" required>
+            <input type="password" id="pass" placeholder="your password" class="box-input" required>
+            <input type="submit" value="login now" class="btn">
+            <p style="font-size: 1.5rem; margin-top: 2rem; text-align: center;">
+                don't have an account? <a href="#" style="color:var(--pink)">register now</a>
+            </p>
+        </form>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="credit"> created by <span> roaa ahmed</span> | all rights reserved </div>
+</footer>
+
+<script>
+    const loginForm = document.getElementById('login-form');
+    loginForm.onsubmit = (e) => {
+        e.preventDefault();
+        const email = document.getElementById('email').value;
+        if(email) {
+            alert('Welcome back!');
+            window.location.href = 'index.html';
+        }
+    };
+</script>
+
+</body>
+</html>

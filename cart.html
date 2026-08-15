@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">rozroz<span>.</span></a>
+    <div class="icons">
+        <a href="index.html" class="fas fa-home"></a>
+        <a href="wishlist.html" class="fas fa-heart"></a>
+    </div>
+</header>
+
+<h1 class="heading"> my <span>cart</span> </h1>
+
+<div id="cart-list" class="box-container"></div>
+
+<div style="text-align: center; padding: 2rem;">
+    <button class="btn" onclick="localStorage.removeItem('myCart'); location.reload();">Empty Cart</button>
+</div>
+
+<script>
+    const cartList = document.getElementById('cart-list');
+    let cart = JSON.parse(localStorage.getItem('myCart')) || [];
+
+    if(cart.length === 0) {
+        cartList.innerHTML = '<h3 style="font-size:2rem; text-align:center; width:100%;">Your cart is empty!</h3>';
+    } else {
+        cartList.innerHTML = cart.map(item => `
+            <div class="box">
+                <img src="${item.image}">
+                <h3>${item.name}</h3>
+                <div class="price">${item.price}</div>
+            </div>
+        `).join('');
+    }
+</script>
+
+</body>
+</html>
